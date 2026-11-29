@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= cafeName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/"><img class="brand-logo" src="/img/logo.png" alt="<%= cafeName %> logosu"><span><%= cafeName %></span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menüyü aç">☰</label>
+    <nav class="nav-links">
+      <a href="/">Ana Sayfa</a>
+      <a href="/menu">Menü</a>
+      <a href="/etkinlikler">Etkinlikler</a>
+      <a href="/rezervasyon">Rezervasyon</a>
+      <a href="/hakkimizda">Hakkımızda</a>
+      <a href="/iletisim">İletişim</a>
+      <% if (isAdmin) { %><a href="/admin">Panel</a><% } %>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<% if (flash) { %><div class="alert success"><%= flash %></div><% } %>

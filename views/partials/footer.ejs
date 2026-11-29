@@ -1,0 +1,9 @@
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong><%= cafe.name %></strong> · <%= cafe.address %><% if (cafe.phone) { %> · <a href="tel:<%= cafe.phone.replace(/\s/g, '') %>"><%= cafe.phone %></a><% } %></p>
+    <p>© <%= new Date().getFullYear() %> <%= cafe.name %> · <a href="/hakkimizda">Hakkımızda</a> · <a href="/admin/giris">Yönetim</a></p>
+  </div>
+</footer>
+</body>
+</html>

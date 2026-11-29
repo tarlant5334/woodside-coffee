@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h1>Yönetim Paneli</h1>
+<div class="cards">
+  <a class="card" href="/admin/menu"><h3>Menü</h3><strong><%= stats.menu %></strong> ürün</a>
+  <a class="card" href="/admin/rezervasyonlar"><h3>Rezervasyonlar</h3><strong><%= stats.pending %></strong> bekleyen</a>
+  <a class="card" href="/admin/etkinlikler"><h3>Etkinlikler</h3><strong><%= stats.events %></strong> yaklaşan</a>
+  <a class="card" href="/admin/mesajlar"><h3>Mesajlar</h3><strong><%= stats.messages %></strong> mesaj</a>
+</div>
+<form method="post" action="/admin/cikis">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-outline" type="submit">Çıkış Yap</button></form>
+<%- include('../partials/footer') %>

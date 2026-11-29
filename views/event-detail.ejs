@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1><%= event.title %></h1>
+<p class="meta"><%= event.date %> · <%= event.time %> · <%= event.price > 0 ? event.price.toFixed(2) + ' ₺' : 'Ücretsiz' %></p>
+<p><%= event.description %></p>
+<p><% if (event.remaining > 0) { %><span class="badge">Kalan yer: <%= event.remaining %></span><% } else { %><span class="badge full">Dolu</span><% } %></p>
+<%- include('partials/errors') %>
+<% if (event.remaining > 0) { %>
+<h2>Yerini Ayırt</h2>
+<form method="post" action="/etkinlikler/<%= event.id %>/rezervasyon" class="form">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Ad Soyad <input name="name" value="<%= old.name || '' %>" required></label>
+  <label>Telefon <input name="phone" value="<%= old.phone || '' %>" required></label>
+  <label>Kişi sayısı <input type="number" name="guests" min="1" max="<%= Math.min(10, event.remaining) %>" value="<%= old.guests || 1 %>" required></label>
+  <button class="btn" type="submit">Kaydol</button>
+</form>
+<% } %>
+<p><a href="/etkinlikler">← Tüm etkinlikler</a></p>
+<%- include('partials/footer') %>

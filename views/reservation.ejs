@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<h1>Rezervasyon</h1>
+<%- include('partials/errors') %>
+<form method="post" action="/rezervasyon" class="form">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Ad Soyad <input name="name" value="<%= old.name || '' %>" required></label>
+  <label>Telefon <input name="phone" value="<%= old.phone || '' %>" required></label>
+  <div class="row">
+    <label>Tarih <input type="date" name="date" value="<%= old.date || '' %>" required></label>
+    <label>Saat <input type="time" name="time" value="<%= old.time || '' %>" required></label>
+    <label>Kişi <input type="number" name="guests" min="1" max="20" value="<%= old.guests || 2 %>" required></label>
+  </div>
+  <label>Not <textarea name="note" rows="3"><%= old.note || '' %></textarea></label>
+  <button class="btn" type="submit">Rezervasyon Talep Et</button>
+</form>
+<%- include('partials/footer') %>

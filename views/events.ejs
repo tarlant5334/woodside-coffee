@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1>Etkinlikler</h1>
+<% if (!events.length) { %><p>Şu an planlanmış bir etkinlik yok. Yakında yenileri eklenecek.</p><% } %>
+<div class="cards">
+  <% events.forEach(e => { %>
+    <article class="card">
+      <h3><%= e.title %></h3>
+      <p class="meta"><%= e.date %> · <%= e.time %> · <%= e.price > 0 ? e.price.toFixed(2) + ' ₺' : 'Ücretsiz' %></p>
+      <p><%= e.description %></p>
+      <% if (e.remaining > 0) { %>
+        <span class="badge">Kalan yer: <%= e.remaining %></span>
+      <% } else { %>
+        <span class="badge full">Dolu</span>
+      <% } %>
+      <p><a class="btn" href="/etkinlikler/<%= e.id %>"><%= e.remaining > 0 ? 'Yerini Ayırt' : 'Detay' %></a></p>
+    </article>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

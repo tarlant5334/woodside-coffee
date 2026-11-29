@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Woodside Coffee fotoğrafları">
+  <div class="slides">
+    <% (heroImages.length ? heroImages : [null, null, null]).forEach((img, i) => { %>
+      <div class="slide<%= i === 0 ? ' active' : '' %>"<% if (img) { %> style="background-image:url('/img/hero/<%= encodeURIComponent(img) %>')"<% } else { %> data-placeholder<% } %>></div>
+    <% }) %>
+  </div>
+  <div class="slider-overlay">
+    <h1>Hoş geldiniz</h1>
+    <p>Özenle seçilmiş çekirdekler, sıcak bir ortam.</p>
+    <div>
+      <a class="btn" href="/rezervasyon">Masa Ayırt</a>
+      <a class="btn btn-light" href="/menu">Menüyü Gör</a>
+    </div>
+  </div>
+  <button class="slider-btn prev" type="button" aria-label="Önceki fotoğraf">‹</button>
+  <button class="slider-btn next" type="button" aria-label="Sonraki fotoğraf">›</button>
+  <div class="dots"></div>
+</section>
+<script src="/js/slider.js" defer></script>
+<section>
+  <h2>Öne Çıkanlar</h2>
+  <div class="cards">
+    <% events.forEach(e => { %>
+      <a class="card" href="/etkinlikler/<%= e.id %>">
+        <span class="badge">Etkinlik</span>
+        <h3><%= e.title %></h3>
+        <p class="meta"><%= e.date %> · <%= e.time %> · <%= e.price > 0 ? e.price.toFixed(2) + ' ₺' : 'Ücretsiz' %></p>
+        <p><%= e.description %></p>
+        <strong><%= e.remaining > 0 ? 'Kalan yer: ' + e.remaining : 'Dolu' %></strong>
+      </a>
+    <% }) %>
+    <% featured.forEach(i => { %>
+      <article class="card">
+        <h3><%= i.name %></h3>
+        <p><%= i.description %></p>
+        <strong><%= i.price.toFixed(2) %> ₺</strong>
+      </article>
+    <% }) %>
+  </div>
+  <p><a href="/etkinlikler">Tüm etkinlikler</a> · <a href="/menu">Tüm menü</a></p>
+</section>
+<section>
+  <h2>Çalışma Saatleri</h2>
+  <p><%= cafe.hours.map(h => h.days + ' ' + h.time).join(' · ') %></p>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1>Menü</h1>
+<form class="search" method="get" action="/menu">
+  <input type="search" name="q" value="<%= q %>" placeholder="Ürün ara...">
+  <button class="btn" type="submit">Ara</button>
+</form>
+<% if (!Object.keys(grouped).length) { %><p>Sonuç bulunamadı.</p><% } %>
+<% Object.keys(grouped).forEach(cat => { %>
+  <h2><%= cat %></h2>
+  <ul class="menu-list">
+    <% grouped[cat].forEach(i => { %>
+      <li>
+        <div><strong><%= i.name %></strong><br><small><%= i.description %></small></div>
+        <span><%= i.price.toFixed(2) %> ₺</span>
+      </li>
+    <% }) %>
+  </ul>
+<% }) %>
+<%- include('partials/footer') %>

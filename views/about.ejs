@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<h1>Hakkımızda</h1>
+<div class="about">
+  <% cafe.about.forEach(p => { %><p><%= p %></p><% }) %>
+</div>
+<div class="cards">
+  <div class="card"><h3>Kahve</h3><p>Özenle seçilmiş çekirdekler, her fincanda aynı kalite.</p></div>
+  <div class="card"><h3>Ortam</h3><p>Arkadaşlarınla vakit geçirebileceğin sıcak ve rahat bir mekân.</p></div>
+  <div class="card"><h3>Etkinlikler</h3><p>Canlı müzik, karaoke ve tematik geceler.</p><a href="/etkinlikler">Etkinliklere göz at</a></div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<%- include('../partials/errors') %>
+<form method="post" action="<%= action %>" class="form">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Ürün adı <input name="name" value="<%= item.name || '' %>" required></label>
+  <label>Kategori <input name="category" value="<%= item.category || '' %>" required></label>
+  <label>Açıklama <textarea name="description" rows="3"><%= item.description || '' %></textarea></label>
+  <label>Fiyat (₺) <input type="number" step="0.01" min="0" name="price" value="<%= item.price ?? '' %>" required></label>
+  <label class="check"><input type="checkbox" name="available" <%= item.available ? 'checked' : '' %>> Satışta</label>
+  <button class="btn" type="submit">Kaydet</button>
+  <a class="btn btn-outline" href="/admin/menu">Vazgeç</a>
+</form>
+<%- include('../partials/footer') %>

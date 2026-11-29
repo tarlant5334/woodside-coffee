@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<h1>Etkinlik Yönetimi</h1>
+<details class="inline-add">
+  <summary class="btn">+ Yeni Etkinlik</summary>
+  <form method="post" action="/admin/etkinlikler/yeni" class="form card">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Başlık <input name="title" required minlength="3"></label>
+    <label>Açıklama <textarea name="description" rows="2"></textarea></label>
+    <div class="row">
+      <label>Tarih <input type="date" name="date" required></label>
+      <label>Saat <input type="time" name="time" required></label>
+    </div>
+    <div class="row">
+      <label>Kontenjan <input type="number" name="capacity" min="1" max="500" value="20" required></label>
+      <label>Ücret (₺, ücretsiz için 0) <input type="number" step="0.01" min="0" name="price" value="0" required></label>
+    </div>
+    <div><button class="btn" type="submit">Kaydet</button></div>
+  </form>
+</details>
+<div class="table-wrap"><table>
+  <thead><tr><th>Etkinlik</th><th>Tarih</th><th>Doluluk</th><th>Ücret</th><th></th></tr></thead>
+  <tbody>
+  <% events.forEach(e => { %>
+    <tr>
+      <td><%= e.title %></td>
+      <td><%= e.date %> <%= e.time %></td>
+      <td><%= e.taken %> / <%= e.capacity %></td>
+      <td><%= e.price > 0 ? e.price.toFixed(2) + ' ₺' : 'Ücretsiz' %></td>
+      <td><div class="actions">
+        <a class="btn btn-sm btn-outline" href="/admin/etkinlikler/<%= e.id %>/kayitlar">Kayıtlar</a>
+        <a class="btn btn-sm btn-outline" href="/admin/etkinlikler/<%= e.id %>/duzenle">Düzenle</a>
+        <form method="post" action="/admin/etkinlikler/<%= e.id %>/sil" onsubmit="return confirm('Etkinlik ve tüm kayıtları silinsin mi?')">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-sm btn-danger" type="submit">Sil</button>
+        </form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

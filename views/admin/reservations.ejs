@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h1>Rezervasyonlar</h1>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ad</th><th>Telefon</th><th>Tarih</th><th>Saat</th><th>Kişi</th><th>Durum</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <td><%= r.name %><% if (r.note) { %><br><small><%= r.note %></small><% } %></td>
+      <td><%= r.phone %></td><td><%= r.date %></td><td><%= r.time %></td><td><%= r.guests %></td>
+      <td>
+        <form method="post" action="/admin/rezervasyonlar/<%= r.id %>/durum">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <select name="status" onchange="this.form.submit()">
+            <% ['Bekliyor','Onaylandı','İptal'].forEach(s => { %>
+              <option <%= r.status === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </form>
+      </td>
+      <td><form method="post" action="/admin/rezervasyonlar/<%= r.id %>/sil" onsubmit="return confirm('Silinsin mi?')">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm btn-danger" type="submit">Sil</button></form></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

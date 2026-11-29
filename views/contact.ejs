@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<h1>İletişim</h1>
+<div class="contact-grid">
+  <div>
+    <h2>Bize Ulaşın</h2>
+    <ul class="info-list">
+      <li><strong>Adres:</strong> <%= cafe.address %></li>
+      <% if (cafe.phone) { %><li><strong>Telefon:</strong> <a href="tel:<%= cafe.phone.replace(/\s/g, '') %>"><%= cafe.phone %></a></li><% } %>
+      <% if (cafe.email) { %><li><strong>E-posta:</strong> <a href="mailto:<%= cafe.email %>"><%= cafe.email %></a></li><% } %>
+      <% if (cafe.instagram) { %><li><strong>Instagram:</strong> <a href="<%= cafe.instagram %>" target="_blank" rel="noopener">Bizi takip edin</a></li><% } %>
+      <li><strong>Çalışma saatleri:</strong><br>
+        <% cafe.hours.forEach(h => { %><%= h.days %>: <%= h.time %><br><% }) %>
+      </li>
+    </ul>
+    <% if (cafe.directionsUrl) { %><p><a class="btn btn-outline" href="<%= cafe.directionsUrl %>" target="_blank" rel="noopener">Yol tarifi al</a></p><% } %>
+    <% if (cafe.mapEmbedUrl) { %>
+      <div class="map"><iframe src="<%= cafe.mapEmbedUrl %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Harita"></iframe></div>
+    <% } %>
+  </div>
+  <div>
+    <h2>Mesaj Gönderin</h2>
+    <%- include('partials/errors') %>
+    <form method="post" action="/iletisim" class="form">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label>Ad Soyad <input name="name" value="<%= old.name || '' %>" required></label>
+      <label>E-posta <input type="email" name="email" value="<%= old.email || '' %>" required></label>
+      <label>Mesaj <textarea name="body" rows="5" required><%= old.body || '' %></textarea></label>
+      <button class="btn" type="submit">Gönder</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>
