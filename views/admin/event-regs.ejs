@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1><%= event.title %> — Kayıtlar</h1>
+<p class="meta"><%= event.date %> · <%= event.time %></p>
+<% if (!rows.length) { %><p>Henüz kayıt yok.</p><% } else { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>Ad</th><th>Telefon</th><th>Kişi</th><th>Kayıt zamanı</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <td><%= r.name %></td><td><%= r.phone %></td><td><%= r.guests %></td><td><%= r.created_at %></td>
+      <td><form method="post" action="/admin/etkinlikler/<%= event.id %>/kayitlar/<%= r.id %>/sil" onsubmit="return confirm('Kayıt silinsin mi?')">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm btn-danger" type="submit">Sil</button></form></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<% } %>
+<p><a href="/admin/etkinlikler">← Etkinliklere dön</a></p>
+<%- include('../partials/footer') %>
